@@ -1552,6 +1552,30 @@ button { touch-action: manipulation; }
   .btn-icon, .ub, .vb, .sb-add, .zoom-btn, .situ-trans-btn, .dt-add, .situ-add, .ac-dot { transition: none !important; }
   .btn-icon:active, .ub:active, .vb:active, .sb-add:active, .zoom-btn:active, .situ-trans-btn:active, .dt-add:active, .situ-add:active { transform: none; }
 }
+
+/* ── Ajustes responsive de la barra superior ──
+   Van al final para ganar a la capa de estilo de arriba, que pisaba
+   los tamaños de los breakpoints y hacía que la barra no cupiera. */
+.sb{transition:width 250ms cubic-bezier(.32,.72,0,1),border-color 250ms ease,visibility 0s}
+.sb.collapsed{visibility:hidden;transition:width 250ms cubic-bezier(.32,.72,0,1),border-color 250ms ease,visibility 0s 250ms}
+@media(min-width:1600px) and (max-width:1919px){
+  .ub-lbl{display:none}.ub{padding:6px 9px}
+}
+@media(min-width:1280px) and (max-width:1399px){
+  .spill span{display:none}.fest-in{width:120px}
+}
+@media(min-width:768px) and (max-width:1023px){
+  #undoBtn,#redoBtn,#expWrap,#langToggle,#presentBtn,#helpBtn,.ub-danger,.tb-sep{display:none}
+  #mobileMore{display:flex!important}
+  .fest-in{width:90px}
+}
+@media(max-width:767px){
+  .tb{gap:3px;padding:0 6px}
+  .tb-brand{display:none}
+  .fest-in{min-width:44px}
+  .save-btn{padding:7px 8px}
+  .vb{padding:6px 7px;font-size:11px}
+}
 </style>
 </head>
 <body>
