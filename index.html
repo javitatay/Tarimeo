@@ -1576,6 +1576,14 @@ button { touch-action: manipulation; }
   .save-btn{padding:7px 8px}
   .vb{padding:6px 7px;font-size:11px}
 }
+
+/* ── Objetivos táctiles ≥44 px (los que aún quedaban por debajo) ── */
+@media (pointer: coarse) {
+  .vb { min-height: 44px; }
+  .fest-in, .sc-name-in, .situ-name-in, .gsz { min-height: 44px; }
+  #themeToggle, .situ-add { min-width: 44px; min-height: 44px; }
+  .dt-del::after { inset: -16px; }
+}
 </style>
 </head>
 <body>
