@@ -1,0 +1,28 @@
+name: Comprobación de páginas
+
+on:
+  push:
+    branches: [main]
+    paths: ['**.html', '**.css', '**.js', '.github/**']
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Instalar Playwright
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Servir el repo
+        run: python -m http.server 8000 >/dev/null 2>&1 &
+      - name: Comprobar páginas
+        run: |
+          sleep 1
+          python .github/scripts/check_pages.py http://localhost:8000 $(ls *.html | grep -v '^404\.html$')
