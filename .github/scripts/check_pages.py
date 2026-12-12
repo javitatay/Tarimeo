@@ -34,6 +34,9 @@ SMALL_JS = """() => {
   for (const e of document.querySelectorAll('button,a[href],input:not([type=hidden]),select,[role=button]')) {
     const s = getComputedStyle(e), r = e.getBoundingClientRect();
     if (s.display === 'none' || s.visibility === 'hidden' || !r.width || !r.height) continue;
+    if (r.right <= 0 || r.bottom <= 0) continue;
+    let hid = false; for (let x = e; x; x = x.parentElement) if (getComputedStyle(x).opacity === '0') { hid = true; break; }
+    if (hid) continue;                                                   // dentro de un panel invisible                        // fuera de pantalla (p. ej. «saltar al contenido»)
     if (e.tagName === 'A' && s.display === 'inline') continue;          // enlaces dentro de un texto: exentos
     if (e.type === 'range' || e.type === 'checkbox' || e.type === 'radio') continue;
     // área real de pulsación, contando un ::after ampliado
